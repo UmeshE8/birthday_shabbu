@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Story 💖</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+/* Scene container */
+.scene {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    opacity: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 1.5s;
+}
+
+.scene.active {
+    opacity: 1;
+}
+
+/* Images */
+.scene img {
+    width: 85%;
+    max-width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.4);
+    animation: zoom 6s ease;
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* Text */
+.text {
+    position: absolute;
+    bottom: 80px;
+    width: 100%;
+    text-align: center;
+    font-size: 1.4rem;
+    padding: 0 20px;
+    animation: fadeUp 2s;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Final message */
+.final {
+    font-size: 1.8rem;
+    text-align: center;
+    padding: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px pink; }
+    to { text-shadow: 0 0 25px #ff4081; }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+
+/* Start button */
+button {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4081;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .scene img {
+        max-width: 300px;
+    }
+
+    .text {
+        font-size: 1rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 SONG -->
+<audio id="song" src="song2.mp3"></audio>
+
+<!-- Scenes -->
+<div class="scene active">
+    <div class="text">✨ Some people are special... ✨</div>
+</div>
+
+<div class="scene">
+    <img src="sab1.jpeg">
+    <div class="text">💖 And you are one of them 💖</div>
+</div>
+
+<div class="scene">
+    <img src="sab2.jpeg">
+    <div class="text">😊 Your smile makes everything better</div>
+</div>
+
+<div class="scene">
+    <img src="sab3.jpeg">
+    <div class="text">🌸 Your presence feels like happiness</div>
+</div>
+
+<div class="scene">
+    <img src="sab4.jpeg">
+    <div class="text">✨ Every moment with you is beautiful</div>
+</div>
+
+<div class="scene">
+    <img src="sab5.jpeg">
+    <div class="text">💫 You are truly unforgettable</div>
+</div>
+
+<div class="scene">
+    <div class="final">
+        🎉 Happy Birthday Shabbu 🎂<br>
+        💖 Stay Happy Always 💖
+    </div>
+</div>
+
+<button onclick="start()">Start Story 💌</button>
+
+<script>
+let scenes = document.querySelectorAll(".scene");
+let index = 0;
+
+function showNext() {
+    scenes[index].classList.remove("active");
+    index++;
+
+    if (index < scenes.length) {
+        scenes[index].classList.add("active");
+    }
+}
+
+/* Auto story */
+function start() {
+    document.getElementById("song").play();
+
+    setInterval(showNext, 4500);
+
+    // Floating hearts
+    setInterval(() => {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "💖";
+        h.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
